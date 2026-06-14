@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f7f7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>米算</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MI CALCULATOR</p>
+          <h1 id="page-title">计算器</h1>
+        </div>
+        <button class="icon-button" id="theme-toggle" aria-label="切换深色模式">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm6.36 2.64a1 1 0 0 1 0 1.42l-.7.7a1 1 0 1 1-1.42-1.42l.7-.7a1 1 0 0 1 1.42 0ZM21 12a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm-2.64 6.36a1 1 0 0 1-1.42 0l-.7-.7a1 1 0 1 1 1.42-1.42l.7.7a1 1 0 0 1 0 1.42ZM12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm-4.24-1.34-.7.7a1 1 0 0 1-1.42-1.42l.7-.7a1 1 0 0 1 1.42 1.42ZM5 11a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2h1Zm2.76-4.66a1 1 0 0 1-1.42 1.42l-.7-.7a1 1 0 0 1 1.42-1.42l.7.7ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="page active" data-page="calculator">
+          <div class="calc-card">
+            <div class="display">
+              <div class="display-actions">
+                <button class="text-button" id="history-button">历史</button>
+                <span id="angle-mode">DEG</span>
+              </div>
+              <div class="expression" id="expression">0</div>
+              <div class="result" id="result">0</div>
+            </div>
+            <div class="scientific-panel" id="scientific-panel" aria-hidden="true">
+              <button data-value="sin(">sin</button><button data-value="cos(">cos</button><button data-value="tan(">tan</button><button data-value="π">π</button>
+              <button data-value="asin(">sin⁻¹</button><button data-value="acos(">cos⁻¹</button><button data-value="atan(">tan⁻¹</button><button data-value="e">e</button>
+              <button data-value="ln(">ln</button><button data-value="log(">log</button><button data-value="sqrt(">√</button><button data-value="^">xʸ</button>
+            </div>
+            <button class="mode-toggle" id="scientific-toggle">
+              <span>科学计算</span><span class="chevron">⌃</span>
+            </button>
+            <div class="keypad">
+              <button class="key utility" data-action="clear">AC</button>
+              <button class="key utility" data-action="sign">±</button>
+              <button class="key utility" data-value="%">%</button>
+              <button class="key operator" data-value="÷">÷</button>
+              <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×">×</button>
+              <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="-">−</button>
+              <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+              <button class="key" data-value="(">(</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="mortgage">
+          <div class="segmented" id="loan-type">
+            <button class="active" data-type="commercial">商业贷款</button>
+            <button data-type="provident">公积金</button>
+          </div>
+          <article class="tool-card">
+            <label class="field"><span>贷款金额</span><div><input id="loan-amount" inputmode="decimal" value="100" /><em>万元</em></div></label>
+            <label class="field"><span>贷款期限</span><select id="loan-years"><option value="30">30 年</option><option value="25">25 年</option><option value="20">20 年</option><option value="15">15 年</option><option value="10">10 年</option><option value="5">5 年</option></select></label>
+            <label class="field"><span>年利率</span><div><input id="loan-rate" inputmode="decimal" value="3.10" /><em>%</em></div></label>
+            <div class="segmented payment-type" id="payment-type">
+              <button class="active" data-type="equal-payment">等额本息</button>
+              <button data-type="equal-principal">等额本金</button>
+            </div>
+          </article>
+          <article class="loan-result">
+            <p>每月还款</p>
+            <strong id="monthly-payment">¥ 4,270.16</strong>
+            <div class="result-grid">
+              <div><span>利息总额</span><b id="total-interest">¥ 537,258</b></div>
+              <div><span>还款总额</span><b id="total-payment">¥ 1,537,258</b></div>
+              <div><span>还款月数</span><b id="month-count">360 期</b></div>
+            </div>
+          </article>
+          <p class="disclaimer">计算结果仅供参考，实际以银行审批为准</p>
+        </section>
+
+        <section class="page" data-page="convert">
+          <div class="category-scroll" id="conversion-categories">
+            <button class="active" data-category="length">长度</button><button data-category="currency">汇率</button><button data-category="area">面积</button><button data-category="volume">体积</button><button data-category="mass">质量</button><button data-category="temperature">温度</button><button data-category="speed">速度</button><button data-category="time">时间</button>
+          </div>
+          <article class="converter-card">
+            <label class="conversion-row">
+              <select id="from-unit"></select>
+              <input id="from-value" inputmode="decimal" value="1" />
+            </label>
+            <button class="swap-button" id="swap-units" aria-label="交换单位">⇅</button>
+            <label class="conversion-row result-row">
+              <select id="to-unit"></select>
+              <output id="to-value">100</output>
+            </label>
+          </article>
+          <article class="tip-card">
+            <span class="tip-icon">i</span>
+            <div class="tip-content">
+              <b id="conversion-formula">1 米 = 100 厘米</b>
+              <p id="conversion-note">输入数值后结果会自动换算</p>
+              <label class="rate-editor" id="rate-editor"><span>手动汇率</span><input id="currency-rate" inputmode="decimal" /></label>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" data-page="tools">
+          <div class="tool-grid">
+            <button class="tool-entry active" data-tool="uppercase"><span class="tool-icon orange">壹</span><b>大写数字</b><small>人民币金额转换</small></button>
+            <button class="tool-entry" data-tool="bmi"><span class="tool-icon blue">BMI</span><b>BMI 计算</b><small>健康体重指数</small></button>
+            <button class="tool-entry" data-tool="discount"><span class="tool-icon green">%</span><b>折扣计算</b><small>优惠价格速算</small></button>
+            <button class="tool-entry" data-tool="date"><span class="tool-icon purple">日</span><b>日期计算</b><small>相隔天数</small></button>
+            <button class="tool-entry" data-tool="tax"><span class="tool-icon red">税</span><b>个人所得税</b><small>工资薪金预估</small></button>
+          </div>
+
+          <article class="tool-card tool-pane active" data-tool-pane="uppercase">
+            <h2>数字大小写转换</h2>
+            <label class="standalone-field"><span>金额（元）</span><input id="uppercase-input" inputmode="decimal" placeholder="请输入金额" value="12345.67" /></label>
+            <div class="output-box"><span>人民币大写</span><strong id="uppercase-output">壹万贰仟叁佰肆拾伍元陆角柒分</strong></div>
+            <button class="primary-button" id="copy-uppercase">复制结果</button>
+          </article>
+
+          <article class="tool-card tool-pane" data-tool-pane="bmi">
+            <h2>BMI 计算</h2>
+            <label class="standalone-field"><span>身高（厘米）</span><input id="bmi-height" inputmode="decimal" value="170" /></label>
+            <label class="standalone-field"><span>体重（千克）</span><input id="bmi-weight" inputmode="decimal" value="60" /></label>
+            <div class="output-box"><span>你的 BMI</span><strong id="bmi-output">20.8 · 正常</strong></div>
+          </article>
+
+          <article class="tool-card tool-pane" data-tool-pane="discount">
+            <h2>折扣计算</h2>
+            <label class="standalone-field"><span>原价（元）</span><input id="discount-price" inputmode="decimal" value="399" /></label>
+            <label class="standalone-field"><span>折扣（折）</span><input id="discount-rate" inputmode="decimal" value="8.5" /></label>
+            <div class="output-box"><span>折后价 / 节省</span><strong id="discount-output">¥339.15 / ¥59.85</strong></div>
+          </article>
+
+          <article class="tool-card tool-pane" data-tool-pane="date">
+            <h2>日期计算</h2>
+            <label class="standalone-field"><span>开始日期</span><input id="date-start" type="date" /></label>
+            <label class="standalone-field"><span>结束日期</span><input id="date-end" type="date" /></label>
+            <div class="output-box"><span>相隔</span><strong id="date-output">0 天</strong></div>
+          </article>
+
+          <article class="tool-card tool-pane" data-tool-pane="tax">
+            <h2>个人所得税估算</h2>
+            <div class="tax-fields">
+              <label class="standalone-field"><span>税前月薪（元）</span><input id="tax-salary" inputmode="decimal" value="20000" /></label>
+              <label class="standalone-field"><span>五险一金等专项扣除（元/月）</span><input id="tax-insurance" inputmode="decimal" value="3000" /></label>
+              <label class="standalone-field"><span>专项附加扣除（元/月）</span><input id="tax-deduction" inputmode="decimal" value="2000" /></label>
+              <label class="standalone-field"><span>当前月份</span><select id="tax-month"><option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6" selected>6 月</option><option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></label>
+              <label class="standalone-field"><span>此前累计已预扣税额（元）</span><input id="tax-paid" inputmode="decimal" value="3000" /></label>
+            </div>
+            <div class="output-box tax-output">
+              <span>本月预计应预扣 / 本月税后收入</span>
+              <strong id="tax-output">¥0.00 / ¥0.00</strong>
+              <small id="tax-detail">累计应纳税额 ¥0.00</small>
+            </div>
+            <p class="pane-note">按中国大陆居民个人工资薪金累计预扣法估算，减除费用按 5,000 元/月计算，实际结果以税务机关为准。</p>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="active" data-target="calculator"><span>⌗</span><b>计算</b></button>
+        <button data-target="mortgage"><span>⌂</span><b>房贷</b></button>
+        <button data-target="convert"><span>⇄</span><b>换算</b></button>
+        <button data-target="tools"><span>◇</span><b>工具</b></button>
+      </nav>
+    </div>
+
+    <div class="sheet-backdrop" id="history-sheet">
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header"><h2>计算历史</h2><button id="clear-history">清空</button></div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast">已复制</div>
+    <script src="./app.js"></script>
+  </body>
+</html>
